@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Urdu Skills Academy – Prototype</title>
+  <!-- TailwindCSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              50: '#eef2ff', 100: '#e0e7ff', 200: '#c7d2fe', 300: '#a5b4fc', 400: '#818cf8', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca', 800: '#3730a3', 900: '#312e81'
+            },
+          accent: '#10b981'
+          },
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --urdu: 'Noto Nastaliq Urdu', serif; --latin: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji", "Segoe UI Emoji"; }
+    html,body{ font-family: var(--latin); }
+    [dir="rtl"] .nast { font-family: var(--urdu); }
+    .scrollbar-thin::-webkit-scrollbar{height:8px;width:8px} .scrollbar-thin::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:8px}
+    .card{ @apply bg-white dark:bg-slate-900 rounded-2xl shadow-md border border-slate-100 dark:border-slate-800; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 transition">
+  <!-- Top Bar -->
+  <header class="sticky top-0 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur border-b border-slate-200/60 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center gap-3">
+      <button id="sidebarBtn" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800" title="Menu">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6"><path fill-rule="evenodd" d="M3.75 5.25a.75.75 0 0 1 .75-.75h15a.75.75 0 0 1 0 1.5h-15a.75.75 0 0 1-.75-.75Zm0 6a.75.75 0 0 1 .75-.75h15a.75.75 0 0 1 0 1.5h-15a.75.75 0 0 1-.75-.75Zm.75 5.25a.75.75 0 0 0 0 1.5h15a.75.75 0 0 0 0-1.5h-15Z" clip-rule="evenodd"/></svg>
+      </button>
+      <a class="flex items-center gap-2" href="#">
+        <div class="w-9 h-9 rounded-xl bg-primary-600 text-white grid place-items-center font-extrabold">UA</div>
+        <div>
+          <div class="font-extrabold tracking-tight text-lg">Urdu Skills Academy</div>
+          <div class="text-xs text-slate-500">Learn to earn – in Urdu</div>
+        </div>
+      </a>
+      <div class="ms-auto flex items-center gap-2">
+        <button id="langToggle" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm">اردو</button>
+        <button id="darkToggle" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800" title="Dark Mode">
+          <svg id="sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6"><path d="M12 3.75a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0V4.5A.75.75 0 0 1 12 3.75Zm6.364 2.136a.75.75 0 0 1 1.06 1.06l-1.06 1.061a.75.75 0 1 1-1.06-1.061l1.06-1.06ZM21.75 12a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1 0-1.5H21a.75.75 0 0 1 .75.75Zm-3.326 6.053a.75.75 0 0 1 0 1.06l-1.06 1.061a.75.75 0 1 1-1.061-1.06l1.061-1.061a.75.75 0 0 1 1.06 0ZM12 18.75a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0V19.5a.75.75 0 0 1 .75-.75Zm-6.053-1.326a.75.75 0 0 1 1.06 0l1.061 1.06a.75.75 0 0 1-1.06 1.061L4.947 19.5a.75.75 0 0 1 0-1.06Zm-.697-5.424a.75.75 0 0 1-.75-.75V9.75a.75.75 0 0 1 1.5 0V12a.75.75 0 0 1-.75.75ZM6.11 5.886a.75.75 0 0 1 1.06-1.06l1.061 1.06A.75.75 0 1 1 7.17 6.947L6.11 5.886ZM12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Z"/></svg>
+        </button>
+        <button id="loginBtn" class="px-3 py-1.5 rounded-xl bg-primary-600 text-white text-sm">Login / Signup</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <aside id="sidebar" class="fixed inset-y-0 left-0 -translate-x-full w-72 bg-white dark:bg-slate-950 border-r border-slate-200 dark:border-slate-800 z-40 transition-transform">
+    <div class="p-4 flex items-center gap-3 border-b border-slate-100 dark:border-slate-800">
+      <div class="w-9 h-9 rounded-xl bg-primary-600 text-white grid place-items-center font-extrabold">UA</div>
+      <div class="font-bold">Menu</div>
+      <button id="sidebarClose" class="ms-auto p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+    </div>
+    <nav class="p-3 space-y-1">
+      <button data-view="home" class="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">🏠 Home</button>
+      <button data-view="courses" class="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">📚 Courses</button>
+      <button data-view="dashboard" class="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">🎓 Student Dashboard</button>
+      <button data-view="instructor" class="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">👩‍🏫 Instructor</button>
+      <button data-view="jobs" class="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">💼 Job Board</button>
+      <button data-view="blog" class="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">📝 Blog</button>
+      <button data-view="admin" class="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">🛡️ Admin</button>
+      <button data-view="help" class="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">❓ Help</button>
+    </nav>
+    <div class="p-3 text-xs text-slate-500">Prototype v1 – LocalStorage only</div>
+  </aside>
+
+  <!-- Main -->
+  <main class="max-w-7xl mx-auto px-4 py-6">
+    <!-- Hero / Home -->
+    <section id="view-home" class="space-y-6">
+      <div class="grid md:grid-cols-2 gap-6 items-center">
+        <div class="order-2 md:order-1">
+          <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight">Learn Job Skills in <span class="text-primary-600">Urdu</span></h1>
+          <p class="mt-2 text-slate-600 dark:text-slate-300">Freelancing, Web Development, Graphic Design, and more. Free & Paid courses with certificates. 100% mobile‑friendly.</p>
+          <div class="mt-4 flex gap-2">
+            <a href="#courses" data-view="courses" class="px-4 py-2 rounded-xl bg-primary-600 text-white">Browse Courses</a>
+            <button data-view="instructor" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700">Become Instructor</button>
+          </div>
+          <div class="mt-6 grid grid-cols-3 gap-3">
+            <div class="card p-4 text-center"><div class="text-2xl font-extrabold" id="statCourses">0</div><div class="text-sm text-slate-500">Courses</div></div>
+            <div class="card p-4 text-center"><div class="text-2xl font-extrabold" id="statStudents">0</div><div class="text-sm text-slate-500">Students</div></div>
+            <div class="card p-4 text-center"><div class="text-2xl font-extrabold" id="statHours">0</div><div class="text-sm text-slate-500">Hours</div></div>
+          </div>
+        </div>
+        <div class="order-1 md:order-2">
+          <div class="card p-6">
+            <div class="text-sm mb-2 text-slate-500">Quick Search</div>
+            <div class="flex gap-2">
+              <input id="searchInput" type="text" class="w-full px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950" placeholder="Search: e.g., Figma, React, Upwork"/>
+              <select id="filterCategory" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700">
+                <option value="all">All</option>
+                <option value="freelancing">Freelancing</option>
+                <option value="webdev">Web Development</option>
+                <option value="design">Graphic Design</option>
+                <option value="office">MS Office</option>
+              </select>
+              <select id="filterPrice" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700">
+                <option value="all">Any</option>
+                <option value="free">Free</option>
+                <option value="paid">Paid</option>
+              </select>
+            </div>
+            <div class="mt-4 flex flex-wrap gap-2 text-sm">
+              <button class="px-3 py-1.5 rounded-full border" data-chip="beginner">Beginner</button>
+              <button class="px-3 py-1.5 rounded-full border" data-chip="intermediate">Intermediate</button>
+              <button class="px-3 py-1.5 rounded-full border" data-chip="advanced">Advanced</button>
+              <button class="px-3 py-1.5 rounded-full border" data-chip="urdu">اردو Subtitles</button>
+              <button class="px-3 py-1.5 rounded-full border" data-chip="certificate">Certificate</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6" id="courses">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-xl font-bold">Featured Courses</h2>
+          <div class="text-sm text-slate-500">Filter & click a course to view</div>
+        </div>
+        <div id="courseGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- Courses View (same grid reused) -->
+    <section id="view-courses" class="hidden">
+      <h2 class="text-2xl font-extrabold mb-4">All Courses</h2>
+      <div id="courseGridAll" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- Student Dashboard -->
+    <section id="view-dashboard" class="hidden space-y-6">
+      <h2 class="text-2xl font-extrabold">Your Dashboard</h2>
+      <div class="grid md:grid-cols-3 gap-4">
+        <div class="card p-4">
+          <div class="font-semibold mb-2">Enrolled Courses</div>
+          <div id="enrolledList" class="space-y-2 text-sm"></div>
+        </div>
+        <div class="card p-4">
+          <div class="font-semibold mb-2">Certificates</div>
+          <div id="certList" class="space-y-2 text-sm"></div>
+        </div>
+        <div class="card p-4">
+          <div class="font-semibold mb-2">Points & Badges</div>
+          <div id="badgeBox" class="text-sm">Complete quizzes to earn points.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Instructor Area -->
+    <section id="view-instructor" class="hidden space-y-4">
+      <h2 class="text-2xl font-extrabold">Instructor Panel</h2>
+      <div class="card p-4">
+        <div class="grid md:grid-cols-2 gap-3">
+          <input id="cTitle" class="px-3 py-2 rounded-xl border" placeholder="Course title (Urdu/English)"/>
+          <select id="cCategory" class="px-3 py-2 rounded-xl border">
+            <option value="freelancing">Freelancing</option>
+            <option value="webdev">Web Development</option>
+            <option value="design">Graphic Design</option>
+            <option value="office">MS Office</option>
+          </select>
+          <select id="cLevel" class="px-3 py-2 rounded-xl border">
+            <option value="beginner">Beginner</option>
+            <option value="intermediate">Intermediate</option>
+            <option value="advanced">Advanced</option>
+          </select>
+          <select id="cPrice" class="px-3 py-2 rounded-xl border">
+            <option value="free">Free</option>
+            <option value="paid">Paid</option>
+          </select>
+          <input id="cHours" type="number" class="px-3 py-2 rounded-xl border" placeholder="Hours (e.g., 12)"/>
+          <input id="cTeacher" class="px-3 py-2 rounded-xl border" placeholder="Instructor name"/>
+        </div>
+        <textarea id="cDesc" class="mt-3 w-full px-3 py-2 rounded-xl border" rows="3" placeholder="Short description"></textarea>
+        <button id="addCourse" class="mt-3 px-4 py-2 rounded-xl bg-accent text-white">Add Course</button>
+      </div>
+
+      <div class="card p-4">
+        <div class="font-semibold mb-2">Your Courses</div>
+        <div id="instructorCourses" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- Job Board -->
+    <section id="view-jobs" class="hidden space-y-4">
+      <h2 class="text-2xl font-extrabold">Job Board</h2>
+      <div class="text-slate-600">Curated freelance & remote gigs (sample data).</div>
+      <div id="jobList" class="grid md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- Blog -->
+    <section id="view-blog" class="hidden space-y-4">
+      <h2 class="text-2xl font-extrabold">Career Blog</h2>
+      <div id="blogList" class="grid md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- Admin -->
+    <section id="view-admin" class="hidden space-y-4">
+      <h2 class="text-2xl font-extrabold">Admin Panel</h2>
+      <div class="grid md:grid-cols-3 gap-3">
+        <div class="card p-4">
+          <div class="font-semibold">Users</div>
+          <div id="adminUsers" class="text-sm mt-2 space-y-1"></div>
+        </div>
+        <div class="card p-4">
+          <div class="font-semibold">Courses</div>
+          <div id="adminCourses" class="text-sm mt-2 space-y-1"></div>
+        </div>
+        <div class="card p-4">
+          <div class="font-semibold">Payments</div>
+          <div id="adminPayments" class="text-sm mt-2 space-y-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Help -->
+    <section id="view-help" class="hidden space-y-4">
+      <h2 class="text-2xl font-extrabold">Help & FAQs</h2>
+      <div class="card p-4 space-y-2 text-sm">
+        <details class="p-2 rounded-lg bg-slate-50 dark:bg-slate-800"><summary class="font-semibold">How to enroll?</summary>Click a course, press Enroll. If paid, use mock payment. Progress saves to your browser only.</details>
+        <details class="p-2 rounded-lg bg-slate-50 dark:bg-slate-800"><summary class="font-semibold">Certificates?</summary>Finish quiz with 70%+ to receive a downloadable certificate (PNG) – demo only.</details>
+        <details class="p-2 rounded-lg bg-slate-50 dark:bg-slate-800"><summary class="font-semibold">Language?</summary>Use the Urdu/English toggle in the header. Urdu switches layout to RTL.</details>
+      </div>
+    </section>
+  </main>
+
+  <!-- Course Modal -->
+  <div id="courseModal" class="fixed inset-0 hidden items-end sm:items-center justify-center bg-black/40 p-3">
+    <div class="w-full sm:max-w-2xl card p-0 overflow-hidden">
+      <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center gap-2">
+        <div class="font-bold" id="mTitle">Course Title</div>
+        <span class="ms-auto text-sm px-2 py-1 rounded-full bg-slate-100 dark:bg-slate-800" id="mBadge">Beginner</span>
+        <button id="mClose" class="ms-2 p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg">✕</button>
+      </div>
+      <div class="p-4 space-y-3">
+        <div id="mDesc" class="text-sm text-slate-600 dark:text-slate-300"></div>
+        <div class="text-sm"><span class="font-semibold">Instructor:</span> <span id="mTeacher"></span> · <span class="font-semibold">Hours:</span> <span id="mHours"></span> · <span id="mPrice" class="font-semibold"></span></div>
+        <div class="flex flex-wrap gap-2 text-xs" id="mTags"></div>
+        <div class="grid md:grid-cols-2 gap-3">
+          <div class="card p-3">
+            <div class="font-semibold mb-1">Syllabus</div>
+            <ul id="mSyllabus" class="list-disc ps-5 text-sm space-y-1"></ul>
+          </div>
+          <div class="card p-3">
+            <div class="font-semibold mb-1">Quiz (demo)</div>
+            <div id="mQuiz" class="space-y-2 text-sm"></div>
+            <button id="submitQuiz" class="px-3 py-1.5 rounded-lg bg-primary-600 text-white">Submit Quiz</button>
+            <div id="quizResult" class="text-sm mt-2"></div>
+          </div>
+        </div>
+        <div class="flex gap-2">
+          <button id="enrollBtn" class="px-4 py-2 rounded-xl bg-accent text-white">Enroll</button>
+          <button id="payBtn" class="px-4 py-2 rounded-xl border">Pay (JazzCash/Easypaisa – mock)</button>
+          <button id="certBtn" class="px-4 py-2 rounded-xl border">Generate Certificate</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div id="authModal" class="fixed inset-0 hidden items-center justify-center bg-black/40 p-3">
+    <div class="w-full sm:max-w-md card p-0 overflow-hidden">
+      <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center">
+        <div class="font-bold">Login / Signup</div>
+        <button id="authClose" class="ms-auto p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg">✕</button>
+      </div>
+      <div class="p-4 space-y-3">
+        <input id="authName" class="w-full px-3 py-2 rounded-xl border" placeholder="Full name"/>
+        <input id="authEmail" class="w-full px-3 py-2 rounded-xl border" placeholder="Email"/>
+        <input id="authPass" type="password" class="w-full px-3 py-2 rounded-xl border" placeholder="Password"/>
+        <button id="authSubmit" class="w-full px-4 py-2 rounded-xl bg-primary-600 text-white">Continue</button>
+        <div class="text-xs text-slate-500">Demo only – no real backend.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Certificate Canvas (hidden) -->
+  <canvas id="certCanvas" width="1200" height="850" class="hidden"></canvas>
+
+  <footer class="mt-12 py-10 border-t border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-4 gap-6 text-sm">
+      <div>
+        <div class="font-extrabold">Urdu Skills Academy</div>
+        <p class="text-slate-500 mt-1">Upskilling Pakistan in native language.</p>
+      </div>
+      <div>
+        <div class="font-semibold">Categories</div>
+        <ul class="mt-2 space-y-1">
+          <li>Freelancing</li>
+          <li>Web Development</li>
+          <li>Graphic Design</li>
+          <li>MS Office</li>
+        </ul>
+      </div>
+      <div>
+        <div class="font-semibold">Company</div>
+        <ul class="mt-2 space-y-1">
+          <li>About</li>
+          <li>Contact</li>
+          <li>Careers</li>
+          <li>Blog</li>
+        </ul>
+      </div>
+      <div>
+        <div class="font-semibold">Get the app</div>
+        <div class="flex gap-2 mt-2">
+          <button class="px-3 py-1.5 rounded-lg border">Play Store</button>
+          <button class="px-3 py-1.5 rounded-lg border">App Store</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /*********************
+     * Demo Data & State *
+     *********************/
+    const state = {
+      lang: localStorage.getItem('usa.lang') || 'en',
+      user: JSON.parse(localStorage.getItem('usa.user') || 'null'),
+      courses: JSON.parse(localStorage.getItem('usa.courses') || 'null') || [
+        {id:'c1', title:'Freelancing on Upwork (Urdu)', category:'freelancing', level:'beginner', price:'free', hours:10, teacher:'Ayesha Khan', tags:['urdu','certificate'], desc:'Learn to build a winning Upwork profile, proposals, and client communication in Urdu.', syllabus:['Intro to Platforms','Profile Optimization','Gig Niches','Writing Proposals','Client Communication'], quiz:[{q:'Best proposal length?', a:['10 pages','1-2 short paragraphs','No proposal needed'], correct:1}]},
+        {id:'c2', title:'HTML, CSS, JavaScript – Zero to Hero', category:'webdev', level:'beginner', price:'free', hours:20, teacher:'Ali Raza', tags:['certificate'], desc:'Front-end web development foundations with practical projects and deployment tips.', syllabus:['HTML Basics','CSS Layout','Flex/Grid','JavaScript DOM','Deploy to Netlify'], quiz:[{q:'CSS used for?', a:['Structure','Styling','Database'], correct:1}]},
+        {id:'c3', title:'Graphic Design with Canva (Urdu)', category:'design', level:'beginner', price:'free', hours:8, teacher:'Sara Javed', tags:['urdu','certificate'], desc:'Design social media posts, thumbnails, and resumes using free Canva tools.', syllabus:['Brand Basics','Templates','Fonts & Colors','Export','Portfolio'], quiz:[{q:'Best format for web images?', a:['PNG/JPG','DOCX','MP3'], correct:0}]},
+        {id:'c4', title:'React + Firebase Crash Course', category:'webdev', level:'intermediate', price:'paid', hours:16, teacher:'Usman Siddiq', tags:['certificate'], desc:'Build a modern web app using React hooks and Firebase Auth/Firestore.', syllabus:['React Hooks','Routing','Firebase Setup','Firestore CRUD','Deploy'], quiz:[{q:'React state hook?', a:['useState','getState','setRedux'], correct:0}]},
+        {id:'c5', title:'Excel for Freelancers', category:'office', level:'intermediate', price:'paid', hours:12, teacher:'Hina Shah', tags:['certificate'], desc:'Master Excel formulas, dashboards, and client-ready spreadsheets.', syllabus:['Formulas','Tables','Charts','Pivot','Dashboard'], quiz:[{q:'PivotTables are for?', a:['Emails','Analysis','Gaming'], correct:1}]},
+        {id:'c6', title:'Logo Design Fundamentals', category:'design', level:'advanced', price:'paid', hours:14, teacher:'Bilal Haq', tags:['certificate'], desc:'Principles, grids, and brand guidelines to design timeless logos.', syllabus:['Brief & Research','Sketching','Vectors','Presentation','Guidelines'], quiz:[{q:'Vector tool?', a:['Illustrator','Excel','Word'], correct:0}]}
+      ],
+      enrollments: JSON.parse(localStorage.getItem('usa.enroll') || '{}'),
+      payments: JSON.parse(localStorage.getItem('usa.pay') || '[]'),
+      blog: [
+        {title:'Top 5 Fiverr Gigs for Students (Urdu)', excerpt:'Gigs you can start today with zero cost…'},
+        {title:'Portfolio Tips: Stand out on LinkedIn', excerpt:'Simple changes that 10x your profile views.'}
+      ],
+      jobs: [
+        {title:'Junior Frontend – Remote', company:'PakTech', pay:'Rs 120k', link:'#'},
+        {title:'Canva Designer – Part time', company:'SocialSpark', pay:'Rs 60k', link:'#'},
+        {title:'VA for Amazon FBA', company:'Alpha Labs', pay:'Rs 90k', link:'#'},
+      ]
+    };
+
+    /*****************
+     * Util helpers  *
+     *****************/
+    const $ = (q,ctx=document)=>ctx.querySelector(q);
+    const $$ = (q,ctx=document)=>Array.from(ctx.querySelectorAll(q));
+    const save = () => {
+      localStorage.setItem('usa.courses', JSON.stringify(state.courses));
+      localStorage.setItem('usa.enroll', JSON.stringify(state.enrollments));
+      localStorage.setItem('usa.pay', JSON.stringify(state.payments));
+      if(state.user) localStorage.setItem('usa.user', JSON.stringify(state.user));
+      localStorage.setItem('usa.lang', state.lang);
+    }
+    const formatLevel = l => l[0].toUpperCase()+l.slice(1);
+
+    /*********************
+     * Rendering pieces  *
+     *********************/
+    function renderStats(){
+      $('#statCourses').textContent = state.courses.length;
+      const totalHours = state.courses.reduce((a,c)=>a+Number(c.hours||0),0);
+      $('#statHours').textContent = totalHours;
+      const students = Object.values(state.enrollments).reduce((a,arr)=>a+arr.length,0);
+      $('#statStudents').textContent = students;
+    }
+
+    function courseCard(c){
+      const paid = c.price==='paid';
+      return `<div class="card p-4 flex flex-col" data-id="${c.id}">
+        <div class="text-xs text-slate-500">${formatLevel(c.level)} · ${c.category}</div>
+        <div class="mt-1 font-bold text-lg">${c.title}</div>
+        <div class="text-sm text-slate-600 dark:text-slate-300 line-clamp-2">${c.desc}</div>
+        <div class="mt-2 flex flex-wrap gap-1 text-xs">${c.tags.map(t=>`<span class='px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800'>${t}</span>`).join('')}</div>
+        <div class="mt-3 flex items-center gap-2 text-sm">
+          <span class="font-semibold ${paid?'text-primary-600':''}">${paid? 'Paid' : 'Free'}</span>
+          <span>·</span>
+          <span>${c.hours}h</span>
+          <button class="ms-auto px-3 py-1.5 rounded-lg bg-primary-600 text-white viewCourse">View</button>
+        </div>
+      </div>`
+    }
+
+    function renderCourseGrids(){
+      $('#courseGrid').innerHTML = state.courses.slice(0,6).map(courseCard).join('');
+      $('#courseGridAll').innerHTML = state.courses.map(courseCard).join('');
+      $$('#courseGrid .viewCourse, #courseGridAll .viewCourse').forEach(btn=>{
+        btn.addEventListener('click', e=>{
+          const id = e.target.closest('[data-id]').dataset.id;
+          openCourse(id);
+        })
+      })
+    }
+
+    function renderInstructorCourses(){
+      $('#instructorCourses').innerHTML = state.courses.map(courseCard).join('');
+      $$('#instructorCourses .viewCourse').forEach(btn=>{
+        btn.addEventListener('click', e=> openCourse(e.target.closest('[data-id]').dataset.id));
+      })
+    }
+
+    function renderDashboard(){
+      const userId = state.user?.email || 'guest';
+      const list = state.enrollments[userId]||[];
+      const wrap = $('#enrolledList'); wrap.innerHTML = '';
+      if(!list.length){ wrap.textContent = 'No enrollments yet.'; return; }
+      list.forEach(id=>{
+        const c = state.courses.find(x=>x.id===id);
+        const item = document.createElement('div');
+        item.className='p-2 rounded-lg bg-slate-50 dark:bg-slate-800 flex items-center gap-2';
+        item.innerHTML = `<div class='font-semibold'>${c?.title||id}</div><button class='ms-auto px-3 py-1.5 rounded-lg border openCourse'>Open</button>`;
+        item.querySelector('.openCourse').addEventListener('click', ()=>openCourse(id));
+        wrap.appendChild(item);
+      })
+      // Certificates
+      const certWrap = $('#certList');
+      certWrap.innerHTML = '';
+      (JSON.parse(localStorage.getItem('usa.certs')||'[]')).forEach(ct=>{
+        const a = document.createElement('a');
+        a.textContent = ct.title + ' – download';
+        a.className='block underline';
+        a.download = ct.fileName;
+        a.href = ct.dataUrl;
+        certWrap.appendChild(a);
+      })
+      // Badges
+      const points = Number(localStorage.getItem('usa.points')||'0');
+      $('#badgeBox').innerHTML = `Points: <b>${points}</b> · ${points>=100? '🏅 Gold Learner' : points>=50? '🥈 Silver Learner' : '🎯 Newbie'}`;
+    }
+
+    function renderAdmin(){
+      // Users
+      const users = JSON.parse(localStorage.getItem('usa.users')||'[]');
+      $('#adminUsers').innerHTML = users.map(u=>`<div>${u.name} · ${u.email}</div>`).join('')||'No users yet';
+      // Courses
+      $('#adminCourses').innerHTML = state.courses.map(c=>`<div>${c.title} · ${c.price}</div>`).join('');
+      // Payments
+      $('#adminPayments').innerHTML = state.payments.map(p=>`<div>${p.email} paid for ${p.courseId} (${p.method})</div>`).join('')||'No payments';
+    }
+
+    /*****************
+     * Auth (demo)   *
+     *****************/
+    function openAuth(){ $('#authModal').classList.remove('hidden'); }
+    function closeAuth(){ $('#authModal').classList.add('hidden'); }
+    $('#loginBtn').addEventListener('click', openAuth);
+    $('#authClose').addEventListener('click', closeAuth);
+    $('#authSubmit').addEventListener('click', ()=>{
+      const name = $('#authName').value.trim();
+      const email = $('#authEmail').value.trim();
+      if(!name || !email) return alert('Enter name & email');
+      state.user = {name,email};
+      // save user registry
+      const users = JSON.parse(localStorage.getItem('usa.users')||'[]');
+      if(!users.find(u=>u.email===email)) users.push({name,email});
+      localStorage.setItem('usa.users', JSON.stringify(users));
+      save();
+      closeAuth();
+      alert('Logged in as '+name);
+      renderDashboard();
+    });
+
+    /*****************
+     * Views toggle   *
+     *****************/
+    const views = ['home','courses','dashboard','instructor','jobs','blog','admin','help'];
+    function showView(key){
+      views.forEach(v=> $('#view-'+v).classList.toggle('hidden', v!==key));
+      if(key==='dashboard') renderDashboard();
+      if(key==='instructor') renderInstructorCourses();
+      if(key==='jobs') renderJobs();
+      if(key==='blog') renderBlog();
+      if(key==='admin') renderAdmin();
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+    $$('#sidebar nav [data-view], [data-view]').forEach(btn=>{
+      btn.addEventListener('click', (e)=>{
+        const v = e.currentTarget.getAttribute('data-view');
+        if(v){ showView(v); closeSidebar(); }
+      })
+    })
+
+    /*****************
+     * Sidebar, theme *
+     *****************/
+    const sidebar = $('#sidebar');
+    $('#sidebarBtn').addEventListener('click', ()=> sidebar.classList.remove('-translate-x-full'));
+    function closeSidebar(){ sidebar.classList.add('-translate-x-full'); }
+    $('#sidebarClose').addEventListener('click', closeSidebar);
+
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if(localStorage.getItem('usa.theme')==='dark' || (!localStorage.getItem('usa.theme') && prefersDark)) document.documentElement.classList.add('dark');
+    $('#darkToggle').addEventListener('click', ()=>{
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem('usa.theme', document.documentElement.classList.contains('dark')?'dark':'light')
+    });
+
+    /*****************
+     * Language RTL   *
+     *****************/
+    function applyLang(){
+      if(state.lang==='ur'){
+        document.documentElement.setAttribute('dir','rtl');
+        document.documentElement.lang='ur';
+        $('body').classList.add('nast');
+        $('#langToggle').textContent='EN';
+      } else {
+        document.documentElement.setAttribute('dir','ltr');
+        document.documentElement.lang='en';
+        $('body').classList.remove('nast');
+        $('#langToggle').textContent='اردو';
+      }
+    }
+    $('#langToggle').addEventListener('click', ()=>{ state.lang = state.lang==='en'?'ur':'en'; save(); applyLang(); });
+    applyLang();
+
+    /*****************
+     * Search/Filter  *
+     *****************/
+    const chips = new Set();
+    $$('#courses [data-chip]').forEach(ch=> ch.addEventListener('click', (e)=>{
+      const key = e.currentTarget.getAttribute('data-chip');
+      if(chips.has(key)) chips.delete(key); else chips.add(key);
+      e.currentTarget.classList.toggle('bg-slate-900');
+      e.currentTarget.classList.toggle('text-white');
+      runFilters();
+    }));
+    $('#searchInput').addEventListener('input', runFilters);
+    $('#filterCategory').addEventListener('change', runFilters);
+    $('#filterPrice').addEventListener('change', runFilters);
+
+    function runFilters(){
+      const q = $('#searchInput').value.toLowerCase();
+      const cat = $('#filterCategory').value;
+      const pr = $('#filterPrice').value;
+      const filtered = state.courses.filter(c=>{
+        const okQ = !q || (c.title.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q));
+        const okC = cat==='all' || c.category===cat;
+        const okP = pr==='all' || c.price===pr;
+        const okChips = (!chips.size) || ([...chips].every(k=> (k==='certificate'? c.tags.includes('certificate') : k==='urdu'? c.tags.includes('urdu') : c.level===k)));
+        return okQ && okC && okP && okChips;
+      });
+      $('#courseGrid').innerHTML = filtered.map(courseCard).join('') || '<div class="text-sm text-slate-500">No courses match.</div>';
+      $$('#courseGrid .viewCourse').forEach(btn=> btn.addEventListener('click', e=> openCourse(e.target.closest('[data-id]').dataset.id)));
+    }
+
+    /*****************
+     * Course Modal   *
+     *****************/
+    let currentCourse = null;
+    function openCourse(id){
+      const c = state.courses.find(x=>x.id===id); if(!c) return;
+      currentCourse = c;
+      $('#mTitle').textContent = c.title;
+      $('#mBadge').textContent = formatLevel(c.level);
+      $('#mDesc').textContent = c.desc;
+      $('#mTeacher').textContent = c.teacher;
+      $('#mHours').textContent = c.hours;
+      $('#mPrice').textContent = c.price==='paid'?'Paid course':'Free course';
+      $('#mTags').innerHTML = c.tags.map(t=>`<span class='px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-xs'>${t}</span>`).join('');
+      $('#mSyllabus').innerHTML = c.syllabus.map(s=>`<li>${s}</li>`).join('');
+      // Quiz
+      const qwrap = $('#mQuiz'); qwrap.innerHTML='';
+      c.quiz.forEach((q,i)=>{
+        const div = document.createElement('div');
+        div.innerHTML = `<div class='font-semibold'>Q${i+1}. ${q.q}</div>` + q.a.map((opt,idx)=>`<label class='flex items-center gap-2'><input type='radio' name='q${i}' value='${idx}'/> <span>${opt}</span></label>`).join('');
+        qwrap.appendChild(div);
+      })
+      $('#quizResult').textContent='';
+      $('#courseModal').classList.remove('hidden');
+    }
+    $('#mClose').addEventListener('click', ()=> $('#courseModal').classList.add('hidden'));
+
+    $('#submitQuiz').addEventListener('click', ()=>{
+      if(!currentCourse) return;
+      let score=0; let total=currentCourse.quiz.length;
+      currentCourse.quiz.forEach((q,i)=>{
+        const sel = document.querySelector(`input[name='q${i}']:checked`);
+        if(sel && Number(sel.value)===q.correct) score++;
+      })
+      const pct = Math.round((score/total)*100);
+      $('#quizResult').textContent = `Score: ${score}/${total} (${pct}%)`;
+      const prev = Number(localStorage.getItem('usa.points')||'0');
+      localStorage.setItem('usa.points', prev + pct);
+      renderDashboard();
+    });
+
+    $('#enrollBtn').addEventListener('click', ()=>{
+      if(!state.user) return openAuth();
+      const uid = state.user.email;
+      state.enrollments[uid] = state.enrollments[uid] || [];
+      if(!state.enrollments[uid].includes(currentCourse.id)) state.enrollments[uid].push(currentCourse.id);
+      save();
+      alert('Enrolled! Open your dashboard to start learning.');
+      renderDashboard();
+    });
+
+    $('#payBtn').addEventListener('click', ()=>{
+      if(!state.user) return openAuth();
+      const method = prompt('Payment method: JazzCash / Easypaisa / Card', 'JazzCash');
+      if(!method) return; 
+      state.payments.push({email:state.user.email, courseId:currentCourse.id, method});
+      save();
+      alert('Mock payment saved. You can enroll now.');
+    });
+
+    $('#certBtn').addEventListener('click', ()=>{
+      if(!state.user) return openAuth();
+      // Simple rule: if quiz >= 70% on last attempt, allow certificate
+      const res = $('#quizResult').textContent.match(/(\d+)%/);
+      const pct = res? Number(res[1]) : 0;
+      if(pct<70) return alert('Score at least 70% on quiz to unlock certificate.');
+      const dataUrl = generateCertificate(state.user.name, currentCourse.title);
+      const fileName = `${currentCourse.id}-certificate.png`;
+      const a = document.createElement('a');
+      a.href = dataUrl; a.download = fileName; a.click();
+      const certs = JSON.parse(localStorage.getItem('usa.certs')||'[]');
+      certs.push({title: currentCourse.title, fileName, dataUrl});
+      localStorage.setItem('usa.certs', JSON.stringify(certs));
+      renderDashboard();
+    });
+
+    function generateCertificate(name, course){
+      const canvas = $('#certCanvas'); const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#f8fafc'; ctx.fillRect(0,0,canvas.width,canvas.height);
+      // border
+      ctx.strokeStyle = '#6366f1'; ctx.lineWidth = 12; ctx.strokeRect(20,20,canvas.width-40,canvas.height-40);
+      // heading
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 56px Inter, system-ui';
+      ctx.fillText('Certificate of Completion', 260, 160);
+      ctx.font = '24px Inter, system-ui';
+      ctx.fillText('This certifies that', 260, 210);
+      ctx.font = 'bold 48px Inter, system-ui';
+      ctx.fillText(name, 260, 270);
+      ctx.font = '24px Inter, system-ui';
+      ctx.fillText('has successfully completed the course', 260, 320);
+      ctx.font = 'bold 32px Inter, system-ui';
+      ctx.fillText(course, 260, 365);
+      ctx.font = '20px Inter, system-ui';
+      const d = new Date().toLocaleDateString();
+      ctx.fillText('Date: '+d, 260, 410);
+      // seal
+      ctx.fillStyle = '#6366f1';
+      ctx.beginPath(); ctx.arc(1050,200,70,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle = 'white';
+      ctx.font = 'bold 22px Inter, system-ui';
+      ctx.fillText('URDU', 1010,195); ctx.fillText('ACADEMY', 986,220);
+      return canvas.toDataURL('image/png');
+    }
+
+    /*****************
+     * Instructor add *
+     *****************/
+    $('#addCourse').addEventListener('click', ()=>{
+      const t = $('#cTitle').value.trim(); if(!t) return alert('Enter title');
+      const c = {
+        id: 'c'+(Date.now().toString(36)),
+        title: t,
+        category: $('#cCategory').value,
+        level: $('#cLevel').value,
+        price: $('#cPrice').value,
+        hours: Number($('#cHours').value||0),
+        teacher: $('#cTeacher').value|| (state.user? state.user.name : 'Instructor'),
+        tags: ['certificate'],
+        desc: $('#cDesc').value||'New course',
+        syllabus: ['Module 1','Module 2','Module 3'],
+        quiz: [{q:'Sample question?', a:['A','B','C'], correct:0}]
+      };
+      state.courses.unshift(c); save(); renderCourseGrids(); renderInstructorCourses(); renderStats();
+      alert('Course added to catalog.');
+      $('#cTitle').value=''; $('#cDesc').value='';
+    });
+
+    /*****************
+     * Jobs & Blog    *
+     *****************/
+    function renderJobs(){
+      $('#jobList').innerHTML = state.jobs.map(j=>`<div class='card p-4'><div class='font-semibold'>${j.title}</div><div class='text-sm text-slate-500'>${j.company} · ${j.pay}</div><a href='${j.link}' class='underline text-sm mt-2 inline-block'>Apply</a></div>`).join('');
+    }
+    function renderBlog(){
+      $('#blogList').innerHTML = state.blog.map(b=>`<article class='card p-4'><h3 class='font-semibold'>${b.title}</h3><p class='text-sm text-slate-600 dark:text-slate-300'>${b.excerpt}</p><a class='underline text-sm mt-2 inline-block' href='#'>Read more</a></article>`).join('');
+    }
+
+    /*****************
+     * Init           *
+     *****************/
+    renderStats();
+    renderCourseGrids();
+    renderDashboard();
+
+  </script>
+</body>
+</html>
